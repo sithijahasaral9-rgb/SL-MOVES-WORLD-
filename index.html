@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LH8SYY0ZW6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-LH8SYY0ZW6');
+</script>
+    <title>SL MOVES WORLD™</title>
+    <style>
+
+.genres-dropdown a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+    
+    
+    transition: transform 0.3s ease, color 0.2s ease, padding-left 0.3s ease; 
+}
+
+
+.genres-dropdown a:hover {
+    background-color: #ff0000; 
+    color: #e50909;            
+    
+    
+    transform: translateX(10px); 
+}
+
+
+    .pagination-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 30px 0;
+    width: 100%;
+}
+
+.page-btn {
+    background-color: #222;
+    color: white;
+    border: 1px solid #444;
+    padding: 8px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.page-btn:hover, .page-btn.active {
+    background-color: #e50914;
+    color: white;
+    border-color: #e50914;
+}
+
+        body {
+            background-color: #111;
+            color: white;
+            font-family: sans-serif;
+        }
+
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        
+        .title-wrapper {
+            position: relative;
+            padding-bottom: 8px; 
+        }
+
+        .main-title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        
+        .title-wrapper::after {
+            content: '';
+            position: absolute;
+            left: 0; 
+            bottom: 0;
+            width: 50px; 
+            height: 4px;  
+            background-color: #ff000d; 
+            border-radius: 2px;
+        }
+
+        
+        .view-all-btn {
+            background-color: #e50914;
+            color: white;
+            text-decoration: none;
+            padding: 5px 15px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            text-transform: uppercase;
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        
+        .view-all-btn:hover {
+            background-color: white;
+            color: #e50914;
+        }
+
+        
+        .movie-container {
+            display: flex;
+            gap: 11px;
+            padding: 20px;
+            
+        }
+
+        #movies-display, .movie-container {
+        display: flex;
+        flex-wrap: wrap;      
+        gap: 20px;            
+        justify-content: flex-start; 
+        align-items: flex-start;     
+        }
+
+
+        .movie-card {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;  
+        }
+
+        .movie-card {
+            position: relative;
+            width: 170px;
+            height: 220.67px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .movie-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+        }
+
+    
+        .badge-hd {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #e50914; 
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 3px;
+            z-index: 2; 
+        }
+
+       
+        .badge-rating {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0, 0, 0, 0.7); 
+            color: #ffb400;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 3px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 220px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.60s ease;
+        }
+
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+            transform: translateY(20px); 
+            transition: transform 0.5s ease; 
+        }
+        .movie-card:hover .play-btn {
+        transform: translateY(0); 
+        }
+
+        .play-btn::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            border-style: solid;
+            border-width: 10px 0 10px 15px;
+            border-color: transparent transparent transparent #111;
+        }
+
+        .movie-card:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .movie-info {
+            padding-top: 8px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body bgcolor="black" text="white">
+
+
+    
+        <center>
+        <br>
+        <h1>📺SL MOVES WORLD™🎬</h1>
+        <hr size="4" color="red" width="90%">
+        <br><br>
+        <center><table border="0" cellpadding="15" cellspacing="0" width="100%" bgcolor="#1c1c1c" style="border-bottom: 3px solid red;">
+    <tbody><tr>
+        
+        <td align="left" width="15%" valign="middle">
+            <h2 style="color: red; margin: 0; font-family: sans-serif; white-space: nowrap;">SL MOVE<span style="color: white;"><br>WORLD🎬</span></h2>
+        </td>
+
+        
+        <td align="center" width="50%" valign="middle">
+            <table border="0" cellspacing="0" cellpadding="0">
+                <tbody><tr>    
+
+
+                    <td><a href="" style="color: white; text-decoration: none; font-weight: bold; font-family: sans-serif; margin-right: 25px; font-size: 16px;">💻Home</a></td>
+                    <td><a href="#" style="color: white; text-decoration: none; font-weight: bold; font-family: sans-serif; margin-right: 25px; font-size: 16px;">🎥All Movies</a></td>
+                 
+                    <td valign="middle">
+    <div style="display: inline-block; position: relative; padding-bottom: 20px; margin-bottom: -20px;" onmouseover="this.querySelector('.genres-dropdown').style.display='block'" onmouseout="this.querySelector('.genres-dropdown').style.display='none'">
+        <span style="color: white; font-weight: bold; font-family: sans-serif; cursor: pointer; font-size: 16px; margin-right: 25px;">📅Years ▾</span>
+        
+        <div class="genres-dropdown" style="display: none; position: absolute; background-color: #1a1a1a; border: 2px solid red; border-radius: 8px; width: 340px; padding: 15px; margin-top: 10px; text-align: left; z-index: 100; left: -110px;">
+                                <table border="0" width="100%" cellpadding="6" cellspacing="0">
+                                     <tr>
+                                        <td valign="top" width="33%">
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2026">2026</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2023">2023</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2020">2020</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2017">2017</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2014">2014</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2011">2011</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2008">2008</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2005">2005</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2002">2002</a>                                          
+                                        </td>
+                                        <td valign="top" width="33%">
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2025">2025</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2022">2022</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2019">2019</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2016">2016</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2013">2013</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2010">2010</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2007">2007</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2004">2004</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2001">2001</a> 
+                                        </td>
+                                        <td valign="top" width="33%">
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2024">2024</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2021">2021</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2018">2018</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2015">2015</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2012">2012</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2009">2009</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2006">2006</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2003">2003</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="year-link" data-year="2000">2000</a> 
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </td>
+
+                    
+                    
+                    <td valign="middle">
+    <div style="display: inline-block; position: relative; padding-bottom: 20px; margin-bottom: -20px;" onmouseover="this.querySelector('.genres-dropdown').style.display='block'" onmouseout="this.querySelector('.genres-dropdown').style.display='none'">
+        <span style="color: white; font-weight: bold; font-family: sans-serif; cursor: pointer; font-size: 16px; margin-right: 25px;">📂Genres ▾</span>
+        
+        <div class="genres-dropdown" style="display: none; position: absolute; background-color: #1a1a1a; border: 2px solid red; border-radius: 8px; width: 340px; padding: 15px; margin-top: 10px; text-align: left; z-index: 100; left: -110px;">
+                                <table border="0" width="100%" cellpadding="6" cellspacing="0">
+                                    <tr>
+                                        <td valign="top" width="33%">
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="History">History</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="action">Action</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Horror">Horror</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Fantasy">Fantasy</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Mystery">Mystery</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="18+">18+</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Short">Short</a>
+                                        </td>
+                                        <td valign="top" width="33%">
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Drama">Drama</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Comedy">Comedy</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Romance">Romance</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Sci-Fi">Sci-Fi</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="War">War</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;">Documentary</a>
+                                        </td>
+                                        <td valign="top" width="33%">
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Thriller">Thriller</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Crime">Crime</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Adventure">Adventure</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Family">Family</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Animation">Animation</a>
+                                            <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;"class="genre-link" data-genre="Sport">Sport</a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </td>
+                    
+                   
+                    <td valign="middle">
+    <div style="display: inline-block; position: relative; padding-bottom: 20px; margin-bottom: -20px;" onmouseover="this.querySelector('.genres-dropdown').style.display='block'" onmouseout="this.querySelector('.genres-dropdown').style.display='none'">
+        <span style="color: white; font-weight: bold; font-family: sans-serif; cursor: pointer; font-size: 16px; margin-right: 25px;">📚Collections ▾</span>
+        
+        <div class="genres-dropdown" style="display: none; position: absolute; background-color: #1a1a1a; border: 2px solid red; border-radius: 8px; width: 340px; padding: 15px; margin-top: 10px; text-align: left; z-index: 100; left: -110px;">
+                                <table border="0" width="100%" cellpadding="6" cellspacing="0">
+                                    <tr>
+                                        <td>
+                                           <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;">Spider Man</a> 
+                                           <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;">Super Man</a>
+                                           <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;">Bat Man</a>
+                                           <a href="#" style="color: white; text-decoration: none; display: block; font-family: sans-serif; font-size: 14px; padding: 4px 0;">Marvel Cinematic Universe</a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </td>
+                                
+
+                </tr>
+            </table>
+        </td>
+
+        
+        <td align="right" width="35%" valign="middle" style="white-space: nowrap;">
+          <input type="text" id="menu-search-input"  placeholder="Search movies..." style="padding: 8px; width: 170px; border: 1px solid #444; background-color: #333; color: white; border-radius: 4px; vertical-align: middle;">
+          <button style="background-color: red; color: white; padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; vertical-align: middle; margin-left: 5px;" id="open-search-btn" class="search-btn">Search 🔎</button>  
+            
+            
+        </td>
+    </tr>
+</table>
+<br>
+<br>
+
+<style>
+    
+    .movie-row-container {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+  
+    .movie-card-wrapper {
+        position: relative;
+        width: 200px; 
+        height: 300px; 
+        overflow: hidden;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .movie-card-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    
+    .fade-animation {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    
+    .play-button-overlay {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.5);
+        font-size: 60px;
+        color: rgba(255, 255, 255, 0.9);
+        opacity: 0;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+        pointer-events: none;
+    }
+
+    
+    .movie-card-wrapper:hover .play-button-overlay {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(360deg) scale(1);
+    }   
+</style>
+
+<div style="max-width: 1170px; margin: 30px auto 10px auto; padding-left: 1px; text-align: left;">
+    <h2 style="color: #ffffff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 22px; font-weight: bold; letter-spacing: 1px; margin: 0;"id="section-title">
+        Trending Movies 🔥
+    </h2>
+    
+    <div style="width: 50px; height: 4px; background-color: #e50914; margin-top: 6px; border-radius: 2px;"></div>
+</div>
+
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto; display: inline-table;">
+    <tr>
+        
+        <td valign="middle" align="center" style="padding-right: 15px;">
+            <font size="7">
+                <a href="javascript:void(0);" onclick="toggleMovieRows()" style="text-decoration: none; color: white;">‹</a>
+            </font>
+        </td>
+
+        
+        <td align="center" valign="middle">
+            
+            
+            <div id="row-a" class="movie-row-container fade-animation" style="display: flex;">
+                <a href="Spider Man Bran New Day.html"  style="text-decoration: none;">
+                    <div class="movie-card-wrapper">
+                        <img src="Screenshot 2026-08-11 144556.png" alt="Movie 1">
+                        <div class="play-button-overlay">▶</div>
+                    </div>
+                </a>
+                <a href="Odessy.html"  style="text-decoration: none;">
+                    <div class="movie-card-wrapper">
+                        <img src="Screenshot 2026-08-12 193143.png" alt="Movie 2">
+                        <div class="play-button-overlay">▶</div>
+                    </div>
+                </a>
+                <a href="Project Hail Mary.html"  style="text-decoration: none;">
+                    <div class="movie-card-wrapper">
+                        <img src="Screenshot 2026-08-11 165353.png" alt="Movie 3">
+                        <div class="play-button-overlay">▶</div>
+                    </div>
+                </a>
+                <a href="Interstellar.html"  style="text-decoration: none;">
+                    <div class="movie-card-wrapper">
+                        <img src="Screenshot 2026-08-12 194024.png" alt="Movie 4">
+                        <div class="play-button-overlay">▶</div>
+                    </div>
+                </a>
+            </div>
+            
+           
+            <div id="row-b" class="movie-row-container fade-animation" style="display: none;">
+                <a href="Alpha Men Love Vengeance.html"  style="text-decoration: none;">
+                    <div class="movie-card-wrapper">
+                        <img src="images.jfif" alt="Movie 5">
+                        <div class="play-button-overlay">▶</div>
+                    </div>
+                </a>
+                <a href="scream 7.html"  style="text-decoration: none;">
+                    <div class="movie-card-wrapper">
+                        <img src="Screenshot 2026-08-12 214259.png" alt="Movie 6">
+                        <div class="play-button-overlay">▶</div>
+                    </div>
+                </a>
+                <a href="Final Destination Bloodlines.html"  style="text-decoration: none;">
+                    <div class="movie-card-wrapper">
+                        <img src="Screenshot 2026-08-12 222243.png" alt="Movie 7">
+                        <div class="play-button-overlay">▶</div>
+                    </div>
+                </a>
+                <a href="72 hours (2026).html"  style="text-decoration: none;">
+                    <div class="movie-card-wrapper">
+                        <img src="Screenshot 2026-08-12 225706.png" alt="Movie 8">
+                        <div class="play-button-overlay">▶</div>
+                    </div>
+                </a>
+            </div>
+
+        </td>
+
+       
+        <td valign="middle" align="center" style="padding-left: 15px;">
+            <font size="7">
+                <a href="javascript:void(0);" onclick="toggleMovieRows()" style="text-decoration: none; color: white;">›</a>
+            </font>
+        </td>
+    </tr>
+</table>
+
+<div id="search-title-wrapper" style="display: none; padding: 20px; font-size: 24px; font-weight: bold; color: white;"></div>
+
+<script>
+    function toggleMovieRows() {
+        var row1 = document.getElementById("row-a");
+        var row2 = document.getElementById("row-b");
+
+        if (row1.style.display === "flex") {
+            row1.style.display = "none";
+            row2.style.display = "flex";
+            
+           
+            row2.classList.remove("fade-animation");
+            void row2.offsetWidth; 
+            row2.classList.add("fade-animation");
+        } else {
+            row1.style.display = "flex";
+            row2.style.display = "none";
+            
+            
+            row1.classList.remove("fade-animation");
+            void row1.offsetWidth; 
+            row1.classList.add("fade-animation");
+        }
+    }
+</script>
+<br>
+
+
+  
+    <div class="header-container">
+        <div class="title-wrapper">
+            <div id="section-title" class="main-title">Latest Uploads</div>
+        </div>
+        
+        <a href="" id="view-all-btn" class="view-all-btn">View All</a>
+    </div>
+
+    
+<div class="movie-container">
+    
+   
+
+    
+    <a href="Scooby-Doo (2002).html" class="movie-card">
+        <div style="position: relative;"> 
+            <div class="badge-hd">FHD</div>
+            <div class="badge-rating">★ 6.1</div>
+            <img src="cover1.png.png" class="movie-img">
+            <div class="play-overlay">
+                <div class="play-btn"></div>
+                
+            </div>
+        </div>
+        <div class="movie-info">
+            <strong>Scooby-Doo (2002)</strong><br>
+                    <span style="display: none;">Genre: "Action"</span>
+                    <span style="display: none;">Year: "2002"</span>       
+                    <span style="color:gray; font-size:12px;">SL MOVES WORLD™</span>
+                    <h6 style="color:rgb(17, 17, 17);">Adventure, Comedy, English, Mystery</h6>
+        </div>
+    </a>
+
+        <a href="Ice Age Collision Course 2016.html"  class="movie-card">
+        <div style="position: relative;"> 
+            <div class="badge-hd">HD</div>
+            <div class="badge-rating">★ 6.1</div>
+            <img src="Screenshot 2026-08-14 150302.png" class="movie-img"><!--<h6>Adventure, Comedy, English, Mystery</h6-->
+            <div class="play-overlay">
+                <div class="play-btn"></div>
+            </div>
+        </div>
+        <div class="movie-info">
+            <strong>Ice Age: Collision Course(2016)</strong>
+            <br><span style="color:gray; font-size:12px;">SL MOVES WORLD™</span>
+            <h6 style="color:rgb(17, 17, 17);">Adventure, Animation, Comedy, English, Family, Science Fiction</h6>
+        </div>
+    </a>
+
+                <a href="Minions & Monsters (2026).HTML" class="movie-card">
+        <div style="position: relative;"> 
+            <div class="badge-hd">HD</div>
+            <div class="badge-rating">★ 5.1</div>
+            <img src="Screenshot 2026-08-14 153050.png" class="movie-img">
+            <div class="play-overlay">
+                <div class="play-btn"></div>
+            </div>
+        </div>
+        <div class="movie-info">
+            <strong>Minions & Monsters</strong>
+            <br><span style="color:gray; font-size:12px;">SL MOVES WORLD™</span>
+            <h6 style="color:rgb(17, 17, 17);">Adventure, Comedy, English, Mystery</h6>
+        </div>
+    </a>
+
+                <a href="Tangled (2010).html" class="movie-card">
+        <div style="position: relative;"> 
+            <div class="badge-hd">HD</div>
+            <div class="badge-rating">★ 6.1</div>
+            <img src="Screenshot 2026-08-14 210337.png" class="movie-img">
+            <div class="play-overlay">
+                <div class="play-btn"></div>
+            </div>
+        </div>
+        <div class="movie-info">
+            <strong>Tangled (2010) | මගෙ සිහිනය</strong>
+            <br><span style="color:gray; font-size:12px;">SL MOVES WORLD™</span>
+            <h6 style="color:rgb(17, 17, 17);">Animation, English, Family</h6>
+        </div>
+    </a>
+
+               <a href="Lights Out (2016).html" class="movie-card">
+        <div style="position: relative;"> 
+            <div class="badge-hd">HD</div>
+            <div class="badge-rating">★ 6.1</div>
+            <img src="Screenshot 2026-08-14 215341.png" class="movie-img">
+            <div class="play-overlay">
+                <div class="play-btn"></div>
+            </div>
+        </div>
+        <div class="movie-info">
+            <strong>Lights Out (2016)</strong>
+            <br><span style="color:gray; font-size:12px;">SL MOVES WORLD™</span>
+            <h6 style="color:rgb(17, 17, 17);">English, Horror, Mystery, Thriller</h6>
+        </div>
+    </a>
+               <a href="72 hours (2026).html"  class="movie-card">
+        <div style="position: relative;">
+            <div class="badge-hd">HD</div>
+            <div class="badge-rating">★ 4.6</div>
+            <img src="Screenshot 2026-08-12 225706.png" class="movie-img">
+            <div class="play-overlay">
+                <div class="play-btn"></div>
+            </div>
+        </div>
+        <div class="movie-info">
+            <strong>72 hours</strong>
+            <br><span style="color:gray; font-size:12px;">SL MOVES WORLD™</span>
+            <h6 style="color:rgb(17, 17, 17);">CineSubz, Comedy, Crime, English</h6>
+        </div>
+    </a>
+
+                <a href="scream 7.html" class="movie-card">
+        <div style="position: relative;"> 
+            <div class="badge-hd">HD</div>
+            <div class="badge-rating">★ 5.8</div>
+            <img src="Screenshot 2026-08-12 214259.png" class="movie-img">
+            <div class="play-overlay">
+                <div class="play-btn"></div>
+            </div>
+        </div>
+        <div class="movie-info">
+            <strong>Scream 7 (2026)</strong>
+            <br><span style="color:gray; font-size:12px;">SL MOVES WORLD™</span>
+            <h6 style="color:rgb(17, 17, 17);">Action, Adventure, English, HDCAM, Science Fiction</h6>
+        </div>
+    </a>
+
+                <a href="Spider Man Bran New Day.html" class="movie-card">
+        <div style="position: relative;"> 
+            <div class="badge-hd">HD</div>
+            <div class="badge-rating">★ 8.2</div>
+            <img src="Screenshot 2026-08-11 144556.png" class="movie-img">
+            <div class="play-overlay">
+                <div class="play-btn"></div>
+            </div>
+        </div>
+        <div class="movie-info">
+            <strong>Spider-Man: Brand New Day(2026)</strong>
+            <br><span style="color:gray; font-size:12px;">SL MOVES WORLD™</span>
+            <h6 style="color:rgb(17, 17, 17);">Action, Adventure, English, HDCAM, Science Fiction</h6>
+        </div>
+    </a>
+
+                <a href="Final Destination Bloodlines.html"  class="movie-card">
+        <div style="position: relative;"> 
+            <div class="badge-hd">HD</div>
+            <div class="badge-rating">★ 6.9</div>
+            <img src="Screenshot 2026-08-12 222243.png" class="movie-img">
+            <div class="play-overlay">
+                <div class="play-btn"></div>
+            </div>
+        </div>
+        <div class="movie-info">
+            <strong>Final Destination: Bloodlines (2025)</strong>
+            <br><span style="color:gray; font-size:12px;">SL MOVES WORLD™</span>
+            <h6 style="color:rgb(17, 17, 17);">.NEW, 18+, English, Horror, Mystery, WEBUpdated</h6>
+        </div>
+    </a>
+
+</div>
+ 
+<div class="pagination-container" id="pagination-wrapper" style="display: none;"></div>
+<script>
+    let allMovieCards = document.querySelectorAll('.movie-container .movie-card');
+    let viewAllBtn = document.getElementById('view-all-btn');
+    let movieContainer = document.querySelector('.movie-container');
+    let paginationWrapper = document.getElementById('pagination-wrapper');
+    
+    
+    let menuSearchInput = document.getElementById('menu-search-input'); 
+    let openSearchBtn = document.getElementById('open-search-btn'); 
+    let searchTitleWrapper = document.getElementById('search-title-wrapper'); 
+    
+    const moviesPerPage = 24; 
+    let currentPage = 1;
+    let isSearching = false;
+
+    
+    function showNormalView() {
+        isSearching = false;
+        if (searchTitleWrapper) searchTitleWrapper.style.display = 'none';
+
+        
+        let currentElement = movieContainer.previousElementSibling;
+        while (currentElement) {
+            if (currentElement !== searchTitleWrapper) currentElement.style.display = ''; 
+            currentElement = currentElement.previousElementSibling;
+        }
+
+        if (movieContainer) {
+            movieContainer.style.display = 'flex';
+            movieContainer.style.flexWrap = 'nowrap';
+            movieContainer.style.marginTop = '';
+            movieContainer.style.padding = '';
+        }
+
+        allMovieCards.forEach((card, index) => {
+            if (index >= 8) {
+                card.style.display = 'none';
+            } else {
+                card.style.display = 'block';
+                card.style.width = ''; 
+            }
+        });
+
+        if (viewAllBtn) viewAllBtn.style.display = '';
+        if (paginationWrapper) paginationWrapper.style.display = 'none';
+    }
+
+    
+    function showPaginationGridView(pageNumber) {
+        if (isSearching) return;
+        currentPage = pageNumber;
+        if (searchTitleWrapper) searchTitleWrapper.style.display = 'none';
+
+        let currentElement = movieContainer.previousElementSibling;
+        while (currentElement) {
+            if (currentElement !== searchTitleWrapper) currentElement.style.display = 'none';
+            currentElement = currentElement.previousElementSibling;
+        }
+
+        if (movieContainer) {
+            movieContainer.style.display = 'grid';
+            movieContainer.style.gridTemplateColumns = 'repeat(8, 1fr)'; 
+            movieContainer.style.columnGap = '15px';
+            movieContainer.style.rowGap = '30px';
+            movieContainer.style.marginTop = '50px';
+            movieContainer.style.padding = '0 20px';
+        }
+
+        let startIndex = (pageNumber - 1) * moviesPerPage;
+        let endIndex = startIndex + moviesPerPage;
+
+        allMovieCards.forEach((card, index) => {
+            if (index >= startIndex && index < endIndex) {
+                fixCardStyles(card);
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        createPaginationButtons();
+        if (viewAllBtn) viewAllBtn.style.display = 'none';
+        if (paginationWrapper) paginationWrapper.style.display = 'flex';
+    }
+
+    
+    function executeSearch(queryText, shouldPushState = true) {
+        let filterText = queryText.toLowerCase().trim();
+
+        if (filterText === '') {
+            showNormalView();
+            return;
+        }
+
+        isSearching = true;
+        if (paginationWrapper) paginationWrapper.style.display = 'none'; 
+
+        
+        let currentElement = movieContainer.previousElementSibling;
+        while (currentElement) {
+            if (currentElement !== searchTitleWrapper) currentElement.style.display = 'none';
+            currentElement = currentElement.previousElementSibling;
+        }
+
+        
+        if (movieContainer) {
+            movieContainer.style.display = 'grid';
+            movieContainer.style.gridTemplateColumns = 'repeat(8, 1fr)';
+            movieContainer.style.columnGap = '15px';
+            movieContainer.style.rowGap = '30px';
+            movieContainer.style.marginTop = '20px';
+        }
+
+        let foundCount = 0;
+        allMovieCards.forEach(card => {
+            let movieText = card.textContent.toLowerCase();
+            if (movieText.includes(filterText)) {
+                fixCardStyles(card); 
+                foundCount++;
+            } else {
+                card.style.display = 'none'; 
+            }
+        });
+
+        
+        if (searchTitleWrapper) {
+            searchTitleWrapper.style.display = 'block';
+            if (foundCount > 0) {
+                searchTitleWrapper.innerHTML = `Search Result: <span style="color: #e50914;">"${queryText}"</span>`;
+            } else {
+                searchTitleWrapper.innerHTML = `Search Result: <span style="color: #e50914;">"${queryText}"</span> - <span style="color: gray; font-size: 18px;">No Results Found</span>`;
+            }
+        }
+
+        if (viewAllBtn) viewAllBtn.style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        
+        if (shouldPushState) {
+            history.pushState({ action: 'search', query: queryText }, '', '?search=' + encodeURIComponent(queryText));
+        }
+    }
+
+    
+    if (openSearchBtn) {
+        openSearchBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (menuSearchInput) {
+                executeSearch(menuSearchInput.value);
+            }
+        });
+    }
+
+   
+    if (menuSearchInput) {
+        menuSearchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                executeSearch(this.value);
+            }
+        });
+    }
+
+   
+    function createPaginationButtons() {
+        if (!paginationWrapper || isSearching) return;
+        paginationWrapper.innerHTML = ''; 
+        let totalPages = Math.ceil(allMovieCards.length / moviesPerPage);
+
+        for (let i = 1; i <= totalPages; i++) {
+            let button = document.createElement('button');
+            button.className = 'page-btn';
+            if (i === currentPage) button.classList.add('active');
+            button.innerText = i;
+            button.addEventListener('click', function() {
+                history.pushState({ action: 'page', page: i }, '', '?page=' + i);
+                showPaginationGridView(i);
+            });
+            paginationWrapper.appendChild(button);
+        }
+    }
+
+    function fixCardStyles(card) {
+        card.style.display = 'block';
+        card.style.width = '100%';
+        card.style.position = 'relative';
+        let overlay = card.querySelector('.play-overlay');
+        let movieImg = card.querySelector('.movie-img');
+        if (overlay && movieImg) {
+            let imgHeight = movieImg.clientHeight || 250;
+            overlay.style.height = imgHeight + 'px';
+            overlay.style.position = 'absolute';
+            overlay.style.top = '0'; overlay.style.left = '0';
+        }
+    }
+
+    if (viewAllBtn) {
+        viewAllBtn.addEventListener('click', function(e) {
+            e.preventDefault(); 
+            history.pushState({ action: 'page', page: 1 }, '', '?page=1');
+            showPaginationGridView(1); 
+        });
+    }
+
+   
+    window.addEventListener('popstate', function(event) {
+        if (event.state) {
+            if (event.state.action === 'search') {
+                isSearching = true;
+                if (menuSearchInput) menuSearchInput.value = event.state.query;
+                executeSearch(event.state.query, false); 
+            } else if (event.state.action === 'page') {
+                isSearching = false;
+                if (menuSearchInput) menuSearchInput.value = '';
+                showPaginationGridView(event.state.page);
+            }
+        } else {
+            if (menuSearchInput) menuSearchInput.value = '';
+            showNormalView(); 
+        }
+    });
+
+    showNormalView();
+let genreLinks = document.querySelectorAll('.genre-link'); 
+function executeGenreFilter(genreName, shouldPushState = true){
+    let filterText = genreName.toLowerCase().trim();
+    isSearching = true; 
+    if (paginationWrapper) paginationWrapper.style.display = 'none';
+
+    
+    let currentElement = movieContainer.previousElementSibling;
+    while (currentElement) {
+        if (currentElement !== searchTitleWrapper) currentElement.style.display = 'none';
+        currentElement = currentElement.previousElementSibling;
+    }
+
+    
+    if (movieContainer) {
+        movieContainer.style.display = 'grid';
+        movieContainer.style.gridTemplateColumns = 'repeat(8, 1fr)';
+        movieContainer.style.columnGap = '15px';
+        movieContainer.style.rowGap = '30px';
+        movieContainer.style.marginTop = '50px';
+    }
+
+    let foundCount = 0;
+    allMovieCards.forEach(card => {
+       
+        let movieText = card.innerText ? card.innerText.toLowerCase() : card.textContent.toLowerCase();
+        
+        
+        if (movieText.includes(filterText)) {
+            fixCardStyles(card); // 
+            foundCount++;
+        } else {
+            card.style.display = 'none'; 
+        }
+    });
+
+    
+    if (searchTitleWrapper) {
+        searchTitleWrapper.style.display = 'block';
+        let formattedTitle = genreName.charAt(0).toUpperCase() + genreName.slice(1); 
+        if (foundCount > 0) {
+            searchTitleWrapper.innerHTML = `Genre: <span style="color: #e50914;">"${formattedTitle}"</span>`;
+        } else {
+            searchTitleWrapper.innerHTML = `Genre: <span style="color: #e50914;">"${formattedTitle}"</span> - <span style="color: gray; font-size: 18px;">No Movies Found</span>`;
+        }
+    }
+
+    if (viewAllBtn) viewAllBtn.style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (shouldPushState) {
+        history.pushState({ action: 'genre', genre: genreName }, '', '?genre=' + encodeURIComponent(genreName));
+    }
+}
+
+
+genreLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        let selectedGenre = this.getAttribute('data-genre');
+        executeGenreFilter(selectedGenre);
+    });
+});
+
+
+
+let yearLinks = document.querySelectorAll('.year-link')
+function executeYearFilter(yearValue, shouldPushState = true) {
+    let filterText = yearValue.trim();
+    isSearching = true; 
+    if (paginationWrapper) paginationWrapper.style.display = 'none';
+
+    
+    let currentElement = movieContainer.previousElementSibling;
+    while (currentElement) {
+        if (currentElement !== searchTitleWrapper) currentElement.style.display = 'none';
+        currentElement = currentElement.previousElementSibling;
+    }
+
+    
+    if (movieContainer) {
+        movieContainer.style.display = 'grid';
+        movieContainer.style.gridTemplateColumns = 'repeat(8, 1fr)'; // එක පේළියකට 8යි
+        movieContainer.style.columnGap = '15px';
+        movieContainer.style.rowGap = '30px';
+        movieContainer.style.marginTop = '50px';
+    }
+
+    let foundCount = 0;
+    allMovieCards.forEach(card => {
+        
+        let movieText = card.textContent.toLowerCase();
+        if (movieText.includes(filterText)) {
+            fixCardStyles(card); 
+            foundCount++;
+        } else {
+            card.style.display = 'none'; 
+        }
+    });
+
+    
+    if (searchTitleWrapper) {
+        searchTitleWrapper.style.display = 'block';
+        if (foundCount > 0) {
+            searchTitleWrapper.innerHTML = `Year: <span style="color: #e50914;">"${yearValue}"</span>`;
+        } else {
+            searchTitleWrapper.innerHTML = `Year: <span style="color: #e50914;">"${yearValue}"</span> - <span style="color: gray; font-size: 18px;">No Movies Found</span>`;
+        }
+    }
+
+    if (viewAllBtn) viewAllBtn.style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    
+    if (shouldPushState) {
+        history.pushState({ action: 'year', year: yearValue }, '', '?year=' + encodeURIComponent(yearValue));
+    }
+}
+
+
+yearLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        let selectedYear = this.getAttribute('data-year'); 
+        executeYearFilter(selectedYear);
+    });
+});
+
+
+</script>
+<br><br><br><br><br><br>
+        
+    </center>
+
+    <footer>
+        <center><p>&copy; 2026 SL MOVES WORLD™ .All Rights Reserved.</p></center>
+    </footer>
+</body>
+</html>

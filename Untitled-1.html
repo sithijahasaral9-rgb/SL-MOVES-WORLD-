@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SL MOVES WORLD™</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+        }
+
+        /* Top Red Accent Line */
+        .top-line {
+            height: 4px;
+            background-color: #ff0000;
+            width: 100%;
+        }
+
+        /* Header Navigation */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            border-bottom: 2px solid #ff0000;
+            background-color: #000;
+        }
+
+        .logo {
+            color: #ff0000;
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .logo span {
+            color: #fff;
+            font-size: 20px;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav a:hover {
+            color: #ff0000;
+        }
+
+        /* Search Bar Section */
+        .search-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            padding: 8px 15px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+            width: 200px;
+        }
+
+        .search-btn {
+            padding: 8px 20px;
+            background-color: #ff0000;
+            border: none;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        /* Main Content Section */
+        .content {
+            padding: 40px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Movie Slider Layout */
+        .movie-slider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .arrow {
+            font-size: 32px;
+            color: #fff;
+            cursor: pointer;
+            user-select: none;
+            padding: 10px;
+        }
+
+        .arrow:hover {
+            color: #ff0000;
+        }
+
+        .movie-container {
+            display: flex;
+            gap: 20px;
+            overflow-hidden: auto;
+        }
+
+        .movie-card {
+            width: 220px;
+            height: 330px;
+            background-color: #222;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 20px;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* Placeholder backgrounds for movies */
+        .movie-1 { background-image: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://placeholder.com'); }
+        .movie-2 { background-image: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://placeholder.com'); }
+        .movie-3 { background-image: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://placeholder.com'); }
+        .movie-4 { background-image: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://placeholder.com'); }
+
+        .movie-title {
+            font-weight: bold;
+            font-size: 16px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Red Line -->
+    <div class="top-line"></div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="logo">
+            SL MOVE<br><span>WORLD 🎬</span>
+        </div>
+        
+        <nav>
+            <a href="#">💻 Home</a>
+            <a href="#">🎬 All Movies</a>
+            <a href="#">📅 Years ▾</a>
+            <a href="#">📂 Genres ▾</a>
+            <a href="#">📊 Collections ▾</a>
+        </nav>
+
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search movies...">
+            <button class="search-btn">Search 🔎</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="content">
+        <h2 class="section-title">Trending Movies 🔥</h2>
+        
+        <div class="movie-slider">
+            <!-- Left Arrow -->
+            <div class="arrow">&#10094;</div>
+            
+            <!-- Movies List -->
+            <div class="movie-container">
+                <div class="movie-card movie-1">
+                    <div class="movie-title">SPIDER-MAN</div>
+                </div>
+                <div class="movie-card movie-2">
+                    <div class="movie-title">THE ODYSSEY</div>
+                </div>
+                <div class="movie-card movie-3">
+                    <div class="movie-title">PROJECT HAIL MARY</div>
+                </div>
+                <div class="movie-card movie-4">
+                    <div class="movie-title">INTERSTELLAR</div>
+                </div>
+            </div>
+            
+            <!-- Right Arrow -->
+            <div class="arrow">&#10095;</div>
+        </div>
+    </div>
+
+</body>
+</html>

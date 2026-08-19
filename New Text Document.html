@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Latest Uploads</title>
+    <style>
+        body {
+            background-color: #111;
+            color: white;
+            font-family: sans-serif;
+        }
+
+        /* Header කොටස */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .title-wrapper {
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .main-title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .title-wrapper::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 35px;
+            height: 3px;
+            background-color: #e50914;
+            border-radius: 2px;
+        }
+
+        /* View All බටනය */
+        .view-all-btn {
+            background-color: #e50914;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            text-transform: uppercase;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .view-all-btn:hover {
+            background-color: white;
+            color: #e50914;
+        }
+
+        /* මූවී කාඩ්පත් පෙළගැස්ම */
+        .movie-container {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .movie-card {
+            position: relative;
+            width: 180px; /* ඔබට අවශ්‍ය නම් ප්‍රමාණය මෙතනින් වෙනස් කරන්න */
+            text-decoration: none;
+            color: white;
+        }
+
+        .movie-img {
+            width: 100%;
+            height: 250px; /* ඔබට අවශ්‍ය නම් උස මෙතනින් වෙනස් කරන්න */
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+        }
+
+        /* 1. HD ලේබල් එකේ සැකසුම (වම් පැත්තේ උඩ) */
+        .badge-hd {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #e50914; /* රතු පාට පසුබිම */
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 3px;
+            z-index: 2; /* පින්තූරයට උඩින් පෙනීමට */
+        }
+
+        /* 2. තරු ලකුණ සහ Rating එක (දකුණු පැත්තේ උඩ) */
+        .badge-rating {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0, 0, 0, 0.7); /* කළු පාරදෘශ්‍ය පසුබිම */
+            color: #ffb400; /* රන්වන් කහ පාට */
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 3px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        /* Play Overlay එක (Slow Animation සමඟ) */
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 250px; /* රූපයේ උසටම සමාන විය යුතුයි */
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.6s ease; 
+            z-index: 1;
+        }
+
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .play-btn::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            border-style: solid;
+            border-width: 10px 0 10px 15px;
+            border-color: transparent transparent transparent #111;
+        }
+
+        .movie-card:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .movie-info {
+            padding-top: 8px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <div class="title-wrapper">
+            <div class="main-title">Latest Uploads</div>
+        </div>
+        <a href="all-movies.html" target="_blank" class="view-all-btn">View All</a>
+    </div>
+
+    <div class="movie-container">
+        
+        <!-- පළමු මූවී කාඩ්පත -->
+        <a href="player-1.html" target="_blank" class="movie-card">
+            <div style="position: relative;">
+                <!-- උඩින් එකතු කළ ලේබල් දෙක -->
+                <div class="badge-hd">HD</div>
+                <div class="badge-rating">★ 7.5</div>
+
+                <img src="cinderella.jpg" alt="Cinderella" class="movie-img">
+                <div class="play-overlay">
+                    <div class="play-btn"></div>
+                </div>
+            </div>
+            <div class="movie-info">
+                <strong>Cinderella 20...</strong><br>
+                <span style="color: #888; font-size: 12px;">Cartoon Movies</span>
+            </div>
+        </a>
+
+        <!-- දෙවන මූවී කාඩ්පත -->
+        <a href="player-2.html" target="_blank" class="movie-card">
+            <div style="position: relative;">
+                <!-- මෙතනට FHD සහ වෙනස් Rating එකක් දාන්න පුළුවන් -->
+                <div class="badge-hd">FHD</div>
+                <div class="badge-rating">★ 8.2</div>
+
+                <img src="soul.jpg" alt="Soul" class="movie-img">
+                <div class="play-overlay">
+                    <div class="play-btn"></div>
+                </div>
+            </div>
+            <div class="movie-info">
+                <strong>Soul 2020 Sin...</strong><br>
+                <span style="color: #888; font-size: 12px;">Cartoon Movies</span>
+            </div>
+        </a>
+
+    </div>
+
+</body>
+</html>

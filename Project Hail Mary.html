@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Hail Mary - Movie Player</title>
+    <style>
+    /* ස්ලයිඩරය මැදට ගැනීමට සහ ප්‍රමාණය සකස් කිරීම */
+    .movie-slider-container {
+        max-width: 900px;
+        margin: 40px auto;
+        position: relative;
+        padding: 0 20px;
+    }
+
+    /* පින්තූර දර්ශනය වන ප්‍රධාන පෙට්ටිය */
+    .movie-slider {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none; /* Scrollbar එක සැඟවීමට */
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .movie-slider::-webkit-scrollbar {
+        display: none; /* Chrome/Safari සඳහා Scrollbar සැඟවීමට */
+    }
+
+    /* එක් එක් පින්තූර රාමුව */
+    .movie-slide {
+        flex: 0 0 100%;
+        width: 100%;
+        scroll-snap-align: start;
+    }
+
+    .movie-slide img {
+        width: 100%;
+        height: auto;
+        max-height: 450px;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* යටින් ඇති තිත් (Dots Navigation) */
+    .slider-dots {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    /* තිත් වල සාමාන්‍ය පෙනුම */
+    .slider-dots a {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: #ffffff;
+        opacity: 0.4;
+        transition: opacity 0.3s, transform 0.3s;
+        display: inline-block;
+    }
+
+    /* මවුස් එක තිත් මතට ගෙන ගිය විට */
+    .slider-dots a:hover {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+</style>
+
+</head>
+<body bgcolor="#111111" text="white" style="margin: 0; padding: 0;">
+
+    <table border="0" cellpadding="15" cellspacing="0" width="100%" bgcolor="#0b0b0b">
+    <tr>
+        <!-- වම් පැත්ත: කිසිදු ස්ටයිල් එකක් නැති සරල ලින්ක් පෝස්ටරය -->
+<td valign="top" width="25%">
+    <!-- href ඇතුළත YouTube ලින්ක් එක ඇත, target="_blank" නිසා වෙනම පිටුවක ඕපන් වේ -->
+    <a href="https://www.youtube.com/watch?v=m08TxIsFTRI" target="_blank">
+        <img src="Screenshot 2026-08-11 165353.png" alt="Project Hail Mary"  width="220" style="border-radius: 4px; border: 0;">
+    </a>
+        <!-- යටින් ඇති බටන් එක (ක්ලික් කළ විට මෙයත් YouTube එකටම යයි) -->
+    <a href="https://www.youtube.com/watch?v=m08TxIsFTRI" target="_blank" style="text-decoration: none;">
+        <button style="background-color: #ff0000; color: white; font-size: 15px; font-weight: bold; font-family: sans-serif; padding: 10px 15px; border: none; cursor: pointer; border-radius: 4px; width: 220px;">
+            🎬 WATCH TRAILER
+        </button>
+    </a>
+</td>
+
+
+        <!-- දකුණු පැත්ත: සියලුම විස්තර සහ ලේබල් ටික -->
+        <td valign="top" align="left" style="font-family: sans-serif; color: white;">
+            
+        <!-- ප්‍රධාන මාතෘකාව -->
+            <h1 style="color: #ff3333; margin: 0 0 15px 0; font-size: 28px;">Project Hail Mary</h1>
+
+            <!-- පළමු පේළිය: රේටින්ග්ස් සහ ස්ටාර්ස් (Stars) -->
+            <p style="margin: 0 0 15px 0; font-size: 15px;">
+                <span style="background-color: #333; padding: 4px 8px; border-radius: 4px; font-weight: bold;">4.6</span> 
+                <span style="color: #ffcc00; font-size: 18px;">★ ★ ★ ★ ★</span> 
+                <span style="color: #aaa; font-size: 13px; margin-left: 5px;">54 votes</span>
+            </p>
+
+            <!-- දෙවන පේළිය: CamCopy, IMDb, Views සහ English බටන් ලේබල් ටික -->
+            <p style="margin: 0 0 15px 0; font-size: 14px;">
+                <!-- CamCopy කොටුව -->
+                <span style="border: 1px solid white; padding: 4px 10px; border-radius: 4px; font-weight: bold; margin-right: 10px;">CamCopy</span>
+                
+                <!-- IMDb කොටුව -->
+                <span style="background-color: #333; padding: 4px 10px; border-radius: 4px; color: #fff; margin-right: 15px;">IMDb: 8.2 (129.7K)</span>
+                
+                <!-- ධාවන කාලය සහ Views -->
+                <span style="color: #ccc; margin-right: 15px;">157 min</span>
+                <span style="color: #ccc; margin-right: 15px;">97347 views</span>
+                
+                <!-- ENGLISH රතු කොටුව -->
+                <span style="background-color: #ff0000; color: white; padding: 3px 8px; border-radius: 3px; font-weight: bold; font-size: 12px;">ENGLISH</span>
+            </p>
+
+            <!-- තුන්වන පේළිය: Tags ලැයිස්තුව -->
+            <p style="color: #ccc; margin: 0 0 20px 0; font-size: 15px; font-weight: bold;">
+                Adventure, CineSubz, English, Science Fiction, WEBUpdated
+            </p>
+
+            <!-- හතරවන පේළිය: අධ්‍යක්ෂක, අවුරුදු සහ උපසිරැසි විස්තර -->
+            <table border="0" cellpadding="5" cellspacing="0" width="100%">
+                <tr>
+                    <td style="color: #aaa; font-size: 15px;" width="50%"><b>Director:</b> <span style="color: white;">Christopher Miller, Phil Lord</span></td>
+                    <td style="color: #aaa; font-size: 15px;"><b>Year:</b> <span style="color: white;">2026</span></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td style="color: #aaa; font-size: 15px;"><b>Subtitle By:</b> <span style="color: white;"> ධනංජ​ය (CineSubz.lk)</span></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td style="color: #aaa; font-size: 15px;" valign="top">
+                        <b>Country:</b> <span style="color: white;">United States</span>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+<!-- දෙපැත්ත කළු මැද රතු ලස්සන මාතෘකා තීරුව -->
+<div style="background: linear-gradient(to right, #000000, #b80000, #000000); padding: 15px; border-radius: 8px; width: 97%; text-align: center; border: 1px solid #222;">
+    <font face="sans-serif" size="4" style="color: white; font-weight: bold; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
+        ලොවක් බේරන්නට තනි වූ මෙහෙයුමක්
+    </font>
+</div>
+
+<p style="text-align: justify; padding: 20px;">
+    ඔන්න ඉතින් යාලුවනේ! 🚀
+    <br>
+අද අපි කතා කරන්නේ 2026 අවුරුද්දේ ආපු හොඳම විද්‍යා ප්‍රබන්ධ (Sci-Fi) චිත්‍රපටයක් ගැනයි. ඒ තමයි — Project Hail Mary!
+    <br>
+🎬 චිත්‍රපටය ගැන කෙටියෙන් මේක Sci-Fi, Adventure සහ Drama ඝනයට අයත් වෙන චිත්‍රපටයක්. රයන් ගොස්ලින් (Ryan Gosling) ප්‍රධාන චරිතයට පණ පොවන මේ චිත්‍රපටය අධ්‍යක්ෂණය කරන්නේ Phil Lord සහ Christopher Miller විසිනුයි. ඒ වගේම මේක Amazon MGM Studios හරහා තමයි ප්‍රේක්ෂකයන්ට සමීප වෙන්නේ.
+    ​<br>
+    නිකමට හිතන්න… ඔයා එකපාරටම ඇස් අරිනවා. ළඟ-පාතක කවුරුත්ම නෑ. ඔයා ඉන්නේ පෘථිවියේ ඉඳන් ආලෝක වර්ෂ ගාණක් ඈතින් තියෙන අභ්‍යවකාශ යානයක. ඒ මදිවට ඔයාට කිසිම දෙයක් මතකත් නෑ. අන්න ඒ වගේ අසීරු තත්වයකට තමයි මේ කතාවේ ප්‍රධාන චරිතය වෙන රයිලන්ඩ් ග්‍රේස් (Ryland Grace) මුහුණ දෙන්නේ.
+    <br>
+    ටිකෙන් ටික මතකය ආපහු එනකොට, ග්‍රේස්ට තේරෙනවා තමන්ට පැවරිලා තියෙන්නේ මුළු මනුෂ්‍ය වර්ගයාම බේරගන්න එක කියලා! අපේ සූර්යයාට හානි කරන අද්භූත බලපෑමක් නිසා ලෝකයම විනාශ වෙන්නයි යන්නේ. මේ අභිරහස විසඳුවේ නැත්නම් පෘථිවියට අත්වෙන්නේ කනගාටුදායක ඉරණමක්.
+    <br>
+    හැබැයි මේ අභ්‍යවකාශ ගමනේදී ග්‍රේස්ට හිතාගන්නවත් බැරි යාළුවෙක් හම්බවෙනවා. ඒ තමයි “රොකී” (Rocky) කියන පිටසක්වළ ජීවියා! වෙනස්ම ලෝකෙකින් ආපු, වෙනස්ම භාෂාවක් කතා කරන කෙනෙක් වුණත් ඒ දෙන්නා අතරේ ඇතිවෙන අපූරු මිත්‍රත්වය තමයි මේ චිත්‍රපටයේ හදවත බඳු වෙන්නේ.
+    <br>
+    ඔයා Sci-fi චිත්‍රපටවලට එච්චර කැමති කෙනෙක් නෙමෙයි වුණත්, හිතට වදින සංවේදී කතාවක් බලන්න කැමති නම් මේක අනිවාර්යයෙන්ම බලන්න! මිත්‍රත්වය, පරිත්‍යාගය, විද්‍යාව වගේම අභ්‍යවකාශයේ වීර චාරිකාවක් මේ ඔක්කොම එකට එකතු වුණු, කලාතුරකින් දකින්න ලැබෙන අගනා සිනමා නිර්මාණයක් විදිහට මේක හඳුන්වන්න පුළුවන්.
+    <br>
+    💬 මේ වගේ අලුත්ම චිත්‍රපට සහ රූපවාහිනී කතා මාලාවල විස්තර ඉක්මනින්ම දැනගන්න අපේ Cinesubz Facebook Page එකත් එක්ක එකතු වෙන්න අමතක කරන්න එපා. අපේ Cinesubz පවුලත් එක්ක එකතු වෙලා ඔයාගේ සිනමා අත්දැකීම තවත් දෙගුණ කරගන්න! 🍿🔥
+
+</p>
+<br>
+
+<!-- Animation සඳහා කුඩා CSS කොටස -->
+<style>
+    /* පින්තූරය මාරු වන විට තත්පර 0.5ක් ඇතුළත මෘදුව පෙනී යාමට */
+    .fade-animation {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+
+<table align="center" border="0" cellpadding="10" cellspacing="0">
+    <tr>
+        <!-- 1. වම් පැත්තේ ඊතලය -->
+        <td valign="middle">
+            <font size="7">
+                <a href="javascript:void(0);" onclick="toggleSlides()" style="text-decoration: none; color: white;">◀</a>
+            </font>
+        </td>
+
+        <!-- 2. මැද ඇති පින්තූර -->
+        <td>
+            <!-- පළමු පින්තූරය (fade-animation Class එක එකතු කර ඇත) -->
+            <img id="slide-a" class="fade-animation" src="Screenshot 2026-08-12 164014.png" width="950" height="150" style="display: block;" alt="Screen 1">
+            
+            <!-- දෙවන පින්තූරය (fade-animation Class එක එකතු කර ඇත) -->
+            <img id="slide-b" class="fade-animation" src="Screenshot 2026-08-12 165817.png" width="950" height="150" style="display: none;" alt="Screen 2">
+        </td>
+
+        <!-- 3. දකුණු පැත්තේ ඊතලය -->
+        <td valign="middle">
+            <font size="7">
+                <a href="javascript:void(0);" onclick="toggleSlides()" style="text-decoration: none; color: white;">▶</a>
+            </font>
+        </td>
+    </tr>
+</table>
+
+<!-- පින්තූර සහ Animation මාරු කරන JavaScript එක -->
+<script>
+    function toggleSlides() {
+        var img1 = document.getElementById("slide-a");
+        var img2 = document.getElementById("slide-b");
+
+        if (img1.style.display === "block") {
+            img1.style.display = "none";
+            img2.style.display = "block";
+            
+            // Animation එක නැවත ක්‍රියාත්මක කිරීමට (Reset Animation)
+            img2.classList.remove("fade-animation");
+            void img2.offsetWidth; 
+            img2.classList.add("fade-animation");
+        } else {
+            img1.style.display = "block";
+            img2.style.display = "none";
+            
+            // Animation එක නැවත ක්‍රියාත්මක කිරීමට (Reset Animation)
+            img1.classList.remove("fade-animation");
+            void img1.offsetWidth; 
+            img1.classList.add("fade-animation");
+        }
+    }
+</script>
+
+<br><br>
+<center>
+<!-- Google Drive හෝ Mega ලින්ක් එක href="" ඇතුලට දාන්න -->
+<a href="https://cinesubz.lk/zt-links/ymtdezeogw/" target="_blank" style="text-decoration: none;">
+    
+    <!-- ප්‍රධාන බාහිර පෙට්ටිය (මවුස් එක තැබූ විට මුළු පෙට්ටියේම පාට #181818 සිට #db0000 රතු පාටට මාරු වේ) -->
+    <!-- ඔබට නිල් පාට ඕනේ නම් #db0000 වෙනුවට #0056b3 දාන්න -->
+    <table border="0" cellpadding="15" cellspacing="0" width="35%" bgcolor="#181818" 
+           style="border-radius: 10px; cursor: pointer; border: 1px solid #222; transition: background-color 0.3s ease;"
+           onmouseover="this.style.backgroundColor='#db0000'" 
+           onmouseout="this.style.backgroundColor='#181818'">
+        <tr>
+            <td align="center" valign="middle">
+                
+                <table border="0" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <!-- වම් පැත්ත: වටකුරු ඩවුන්ලෝඩ් ඊතලය (පෙට්ටිය පාට වන නිසා මෙහි පසුබිම සුදු කර ඇත) -->
+                        <td style="padding-right: 15px;" valign="middle">
+                            <div style="background-color: #181818; width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center;">
+                                <span style="color: black; font-size: 24px; font-weight: bold; font-family: sans-serif;">📥</span>
+                            </div>
+                        </td>
+
+                        <!-- දකුණු පැත්ත: ප්‍රධාන මාතෘකාව සහ විස්තරය -->
+                        <td align="left" valign="middle" style="font-family: sans-serif;">
+                            <div style="color: white; font-size: 18px; font-weight: bold; margin-bottom: 5px;">
+                                Direct & Telegram Download Links
+                            </div>
+                            <div style="color: #e0e0e0; font-size: 14px;">
+                                CamCopy 480p • 1000 MB • English
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</a>
+</center>
+<br>
+<center>
+<!-- Google Drive හෝ Mega ලින්ක් එක href="" ඇතුලට දාන්න -->
+<a href="https://cinesubz.lk/zt-links/int8bfx2q5/" target="_blank" style="text-decoration: none;">
+    
+    <!-- ප්‍රධාන බාහිර පෙට්ටිය (මවුස් එක තැබූ විට මුළු පෙට්ටියේම පාට #181818 සිට #db0000 රතු පාටට මාරු වේ) -->
+    <!-- ඔබට නිල් පාට ඕනේ නම් #db0000 වෙනුවට #0056b3 දාන්න -->
+    <table border="0" cellpadding="15" cellspacing="0" width="35%" bgcolor="#181818" 
+           style="border-radius: 10px; cursor: pointer; border: 1px solid #222; transition: background-color 0.3s ease;"
+           onmouseover="this.style.backgroundColor='#db0000'" 
+           onmouseout="this.style.backgroundColor='#181818'">
+        <tr>
+            <td align="center" valign="middle">
+                
+                <table border="0" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <!-- වම් පැත්ත: වටකුරු ඩවුන්ලෝඩ් ඊතලය (පෙට්ටිය පාට වන නිසා මෙහි පසුබිම සුදු කර ඇත) -->
+                        <td style="padding-right: 15px;" valign="middle">
+                            <div style="background-color: #181818; width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center;">
+                                <span style="color: black; font-size: 24px; font-weight: bold; font-family: sans-serif;">📥</span>
+                            </div>
+                        </td>
+
+                        <!-- දකුණු පැත්ත: ප්‍රධාන මාතෘකාව සහ විස්තරය -->
+                        <td align="left" valign="middle" style="font-family: sans-serif;">
+                            <div style="color: white; font-size: 18px; font-weight: bold; margin-bottom: 5px;">
+                                Direct & Telegram Download Links
+                            </div>
+                            <div style="color: #e0e0e0; font-size: 14px;">
+                                CamCopy 720p • 1.9 GB • English
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</a>
+</center>
+<br>
+<center>
+<!-- Google Drive හෝ Mega ලින්ක් එක href="" ඇතුලට දාන්න -->
+<a href="https://cinesubz.lk/zt-links/s9a2lhbnzs/" target="_blank" style="text-decoration: none;">
+    
+    <!-- ප්‍රධාන බාහිර පෙට්ටිය (මවුස් එක තැබූ විට මුළු පෙට්ටියේම පාට #181818 සිට #db0000 රතු පාටට මාරු වේ) -->
+    <!-- ඔබට නිල් පාට ඕනේ නම් #db0000 වෙනුවට #0056b3 දාන්න -->
+    <table border="0" cellpadding="15" cellspacing="0" width="35%" bgcolor="#181818" 
+           style="border-radius: 10px; cursor: pointer; border: 1px solid #222; transition: background-color 0.3s ease;"
+           onmouseover="this.style.backgroundColor='#db0000'" 
+           onmouseout="this.style.backgroundColor='#181818'">
+        <tr>
+            <td align="center" valign="middle">
+                
+                <table border="0" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <!-- වම් පැත්ත: වටකුරු ඩවුන්ලෝඩ් ඊතලය (පෙට්ටිය පාට වන නිසා මෙහි පසුබිම සුදු කර ඇත) -->
+                        <td style="padding-right: 15px;" valign="middle">
+                            <div style="background-color: #181818; width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center;">
+                                <span style="color: black; font-size: 24px; font-weight: bold; font-family: sans-serif;">📥</span>
+                            </div>
+                        </td>
+
+                        <!-- දකුණු පැත්ත: ප්‍රධාන මාතෘකාව සහ විස්තරය -->
+                        <td align="left" valign="middle" style="font-family: sans-serif;">
+                            <div style="color: white; font-size: 18px; font-weight: bold; margin-bottom: 5px;">
+                                Direct & Telegram Download Links
+                            </div>
+                            <div style="color: #e0e0e0; font-size: 14px;">
+                                CamCopy 1080p • 3.8 GB • English
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</a>
+</center>
+
+
+<br><br><br><br>
+
+
+
+
+</body>
+</html>
